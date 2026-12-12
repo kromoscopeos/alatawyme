@@ -4,169 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This page intentionally left blank</title>
-<meta name="description" content="The story continues without you.">
+<meta name="description" content="This page intentionally left blank.">
 <meta property="og:title" content="This page intentionally left blank">
-<meta property="og:description" content="The story continues without you.">
-<meta name="theme-color" content="#f6f1e2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23f6f1e2' stroke='%23c9bda0' stroke-width='2'/%3E%3Cpath d='M32 24 L38 32 L32 40 L26 32 Z' fill='%23463b2b' opacity='0.45'/%3E%3C/svg%3E">
+<meta property="og:description" content="This page intentionally left blank.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alatawi.me/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#f6f1e2;
-    --ink:#463b2b;
-    --desk-1:#282118;
-    --desk-2:#0f0c09;
+  /* ————— one page, black ground, one line ————— */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
   }
-  *{ box-sizing:border-box; }
-  html,body{ height:100%; }
-  body{
-    margin:0;
-    min-height:100svh;
-    display:grid;
-    place-items:center;
-    padding:clamp(14px, 3.5vw, 44px);
+
+  body {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 6vmin;
+    font-family: "Cormorant SC", Georgia, "Times New Roman", serif;
+  }
+
+  /* the single page — cream stock, faint grain, lifted off the black */
+  .page {
+    position: relative;
+    width: min(86vw, 560px);
+    aspect-ratio: 5 / 7;
+    max-height: 88vh;
     background:
-      radial-gradient(130% 110% at 50% 26%, var(--desk-1) 0%, var(--desk-2) 78%);
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-
-  .book{
-    position:relative;
-    width:min(620px, 92vw, calc(86svh * 17 / 24));
-    aspect-ratio:17 / 24;
-    animation:arrive .9s cubic-bezier(.22,.7,.35,1) both;
-  }
-  @keyframes arrive{
-    from{ opacity:0; transform:translateY(12px); }
-    to{ opacity:1; transform:none; }
-  }
-  /* the pages underneath */
-  .book::before,
-  .book::after{
-    content:"";
-    position:absolute; inset:0;
-    border-radius:2px 3px 3px 2px;
-    z-index:0;
-  }
-  .book::before{
-    background:#ece4cf;
-    transform:translate(7px, 6px) rotate(.25deg);
-    box-shadow:10px 14px 30px rgba(0,0,0,.38);
-  }
-  .book::after{
-    background:#ddd3b8;
-    transform:translate(13px, 11px) rotate(.55deg);
-    box-shadow:16px 22px 44px rgba(0,0,0,.30);
-  }
-
-  .page{
-    position:relative;
-    z-index:1;
-    width:100%; height:100%;
-    border-radius:2px 3px 3px 2px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:clamp(20px, 3.4vh, 34px);
-    padding:clamp(28px, 7%, 72px);
-    text-align:center;
-    background-color:var(--paper);
-    background-image:
-      /* gutter shadow (binding edge) */
-      linear-gradient(to right,
-        rgba(84,62,36,.16),
-        rgba(84,62,36,.05) 14px,
-        rgba(84,62,36,0) 42px),
-      /* soft top light */
-      linear-gradient(180deg,
-        rgba(255,252,240,.55),
-        rgba(255,252,240,0) 26%),
-      /* edge vignette — aged paper */
-      radial-gradient(115% 85% at 50% 42%,
-        rgba(0,0,0,0) 56%,
-        rgba(94,72,44,.13) 100%),
-      /* low-frequency mottling */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23m)' opacity='0.09'/%3E%3C/svg%3E"),
-      /* fine paper grain */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E"),
-      /* paper fiber tooth */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.55 0.035' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)' opacity='0.05'/%3E%3C/svg%3E");
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.38 0 0 0 0 0.31 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23g)'/%3E%3C/svg%3E"),
+      linear-gradient(160deg, #f7f2e3 0%, #f3edd9 55%, #eee6cf 100%);
     box-shadow:
-      0 30px 60px -20px rgba(0,0,0,.62),
-      0 8px 22px rgba(0,0,0,.34),
-      inset 0 0 0 1px rgba(120,100,70,.07);
-  }
-  /* fore-edge sheen */
-  .page::after{
-    content:"";
-    position:absolute; top:0; bottom:0; right:0;
-    width:20px;
-    background:linear-gradient(to left, rgba(255,253,244,.4), rgba(255,253,244,0));
-    border-radius:0 3px 3px 0;
-    pointer-events:none;
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 12px 40px rgba(0, 0, 0, 0.65),
+      0 30px 90px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8%;
   }
 
-  .ornament{
-    width:clamp(96px, 22%, 158px);
-    height:auto;
-    color:var(--ink);
-    opacity:.55;
-    flex:none;
-  }
-
-  .note{
-    margin:0;
-    font-family:'Cormorant SC','EB Garamond',Palatino,'Palatino Linotype',Georgia,serif;
-    font-weight:500;
-    font-size:clamp(17px, 2.7vw, 23px);
-    letter-spacing:.17em;
-    word-spacing:.1em;
-    line-height:1.85;
-    color:var(--ink);
-    max-width:20ch;
-  }
-
-  .folio{
-    position:absolute;
-    left:0; right:0;
-    bottom:clamp(20px, 5%, 44px);
-    text-align:center;
-    font-family:'Cormorant SC','EB Garamond',Palatino,Georgia,serif;
-    font-size:13px;
-    letter-spacing:.34em;
-    color:rgba(70,59,43,.72);
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .book{ animation:none; }
-  }
-
-  @media print{
-    body{ background:#fff; padding:0; display:block; }
-    .book{ width:100%; aspect-ratio:auto; animation:none; }
-    .book::before,.book::after{ display:none; }
-    .page{ box-shadow:none; border-radius:0; min-height:100vh; }
-    .folio{ position:static; margin-top:5rem; }
+  /* the one line */
+  .line {
+    color: #3d3527;
+    font-size: clamp(0.6rem, 0.45rem + 1vw, 1.15rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.9;
+    white-space: nowrap;
   }
 </style>
 </head>
 <body>
-<main class="book" aria-label="A blank book page">
-  <div class="page">
-    <svg class="ornament" viewBox="0 0 158 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M2 7 H58" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <path d="M100 7 H156" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <path d="M79 1 L85 7 L79 13 L73 7 Z" fill="currentColor"/>
-      <circle cx="64.5" cy="7" r="1.4" fill="currentColor"/>
-      <circle cx="93.5" cy="7" r="1.4" fill="currentColor"/>
-    </svg>
-    <p class="note">This page intentionally left blank</p>
-    <div class="folio" aria-hidden="true">1</div>
-  </div>
-</main>
+  <main class="page">
+    <p class="line">This page intentionally left blank</p>
+  </main>
 </body>
 </html>
