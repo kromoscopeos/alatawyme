@@ -21,7 +21,14 @@
   }
 
   body {
-    background: #000;
+    /* the same light from off-screen top-left, spilling onto the black ground */
+    background:
+      radial-gradient(150% 150% at -12% -14%,
+        rgba(98, 88, 68, 0.32) 0%,
+        rgba(52, 46, 35, 0.16) 30%,
+        rgba(12, 11, 8, 0.05) 52%,
+        rgba(0, 0, 0, 0) 68%),
+      #000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -30,15 +37,33 @@
     font-family: "Cormorant SC", Georgia, "Times New Roman", serif;
   }
 
-  /* the single page — cream stock, faint grain, lifted off the black */
+  /* the single page — white stock, grain + fiber + mottle, raking light from upper-left */
   .page {
     position: relative;
     width: min(86vw, 560px);
     aspect-ratio: 5 / 7;
     max-height: 88vh;
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.38 0 0 0 0 0.31 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23g)'/%3E%3C/svg%3E"),
-      linear-gradient(160deg, #f7f2e3 0%, #f3edd9 55%, #eee6cf 100%);
+      /* fine grain — specks that catch the light */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.32 0 0 0 0 0.26 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23g)'/%3E%3C/svg%3E"),
+      /* fiber tooth — faint anisotropic streaks */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.6 0.04' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),
+      /* mottle — low-frequency cloud of the stock */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.38 0 0 0 0 0.30 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23m)'/%3E%3C/svg%3E"),
+      /* the oblique light band — a window's throw across the sheet */
+      linear-gradient(115deg,
+        rgba(255, 255, 255, 0) 26%,
+        rgba(255, 255, 255, 0.50) 40%,
+        rgba(255, 255, 255, 0.50) 47%,
+        rgba(255, 255, 255, 0) 62%),
+      /* raking falloff — lit upper-left falling into shadow lower-right */
+      linear-gradient(115deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.30) 26%,
+        rgba(255, 255, 255, 0) 48%,
+        rgba(28, 23, 15, 0.14) 100%),
+      /* the stock itself — white */
+      #faf9f5;
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.55),
       0 12px 40px rgba(0, 0, 0, 0.65),
